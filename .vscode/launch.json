@@ -5,11 +5,53 @@
             "name": "Debug C++",
             "type": "cppdbg",
             "request": "launch",
+            // Остановить программу на первой строке main, чтобы работали кнопки Step
+            "stopAtEntry": true,
             "program": "${fileDirname}\\${fileBasenameNoExtension}.exe",
             "cwd": "${fileDirname}",
             "MIMode": "gdb",
             "miDebuggerPath": "C:\\msys64\\ucrt64\\bin\\gdb.exe",
             "preLaunchTask": "build C++"
+        },
+        {
+            "name": "C/C++: g++.exe build and debug active file",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${fileDirname}\\${fileBasenameNoExtension}.exe",
+            "args": [],
+            "stopAtEntry": true,
+            "cwd": "${fileDirname}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:\\msys64\\ucrt64\\bin\\gdb.exe",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "C/C++: g++.exe build active file"
+        },
+        {
+            // Отладка проекта из нескольких файлов: собирает все .cpp из папки
+            "name": "Debug C++ (folder)",
+            "type": "cppdbg",
+            "request": "launch",
+            "stopAtEntry": true,
+            // main.exe создаёт задача "build C++ (folder)" из имени открытого файла
+            "program": "${fileDirname}\\${fileBasenameNoExtension}.exe",
+            "cwd": "${fileDirname}",
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:\\msys64\\ucrt64\\bin\\gdb.exe",
+            // Эта задача собирает все .cpp из папки, а не один файл
+            "preLaunchTask": "build C++ (folder)"
         }
     ]
 }
