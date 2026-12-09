@@ -2,8 +2,8 @@
 
 int main()
 {
-    int x = 42;
-    std::cout << "Hello from C++! My radio engineering background is ready.\n";
-    std::cout << "x = " << x << ", addr = " << &x << "\n";
+    double done(3);
+    double total(4);
+    std::cout << "done/total: " << done / total * 100 << '\n';
     return 0;
 }
