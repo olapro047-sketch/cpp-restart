@@ -1,9 +1,9 @@
+#include <cstddef> // for std::size_t
 #include <iostream>
 
 int main()
 {
-    double done(3);
-    double total(4);
-    std::cout << "done/total: " << done / total * 100 << '\n';
+    std::cout << sizeof(std::size_t) << '\n';
+
     return 0;
 }
